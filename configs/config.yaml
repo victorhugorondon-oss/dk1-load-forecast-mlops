@@ -1,0 +1,39 @@
+# Configuration of the DK1 day-ahead electricity consumption forecaster.
+# Values follow the published article (Sustainability 18(23), 12433, 2026).
+
+zone: DK1
+timezone: Europe/Copenhagen
+
+# Information constraints (local Danish time)
+issue_hour_local: 13            # base forecast issued at 13:00 on day D for the 24 hours of D+1
+price_publication_local: [12, 45]   # Nord Pool day-ahead prices published at 12:45
+late_issue_local: [18, 30]      # forecast with renewable forecasts issued at 18:30
+renewable_forecast_publication_local: [18, 0]   # Energinet wind/solar forecasts published at 18:00
+temperature_margin_hours: 6     # safety margin for the publication of each GFS run
+min_lag_hours: 48               # lagged inputs come from the real-time balance, at least 48 h old
+
+# Chronological split
+train_end: "2023-12-31 23:00"
+test_start: "2024-01-01 00:00"
+
+# XGBoost hyperparameters selected in the article (chronological CV, 48-h gap)
+xgb_params:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  reg_lambda: 1.0
+  objective: reg:squarederror
+  tree_method: hist
+  random_state: 42
+
+# Models served by the API and the dashboard
+scenarios:
+  base:
+    label: "Base model (issued 13:00)"
+    description: "Calendar, lagged consumption, day-ahead price and archived temperature forecast"
+  renewables:
+    label: "With wind and solar forecasts (issued 18:30)"
+    description: "Base inputs plus Energinet's day-ahead wind and solar forecasts"
