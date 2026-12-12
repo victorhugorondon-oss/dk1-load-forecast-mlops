@@ -1,0 +1,9 @@
+# Core package + dashboard (used by Streamlit Community Cloud)
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15
+xgboost>=3.0,<4
+holidays>=0.50
+pyyaml>=6
+streamlit>=1.40
+plotly>=5.20

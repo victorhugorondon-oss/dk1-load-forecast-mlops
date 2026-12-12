@@ -1,0 +1,9 @@
+# Core package + REST API (used by the Docker image)
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15
+xgboost>=3.0,<4
+holidays>=0.50
+pyyaml>=6
+fastapi>=0.110
+uvicorn[standard]>=0.29

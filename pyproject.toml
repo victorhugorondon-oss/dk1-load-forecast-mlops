@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dk1forecast"
+version = "1.0.0"
+description = "Day-ahead electricity consumption forecasting for Western Denmark (DK1), from research to production"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Victor Hugo Rondón Cordero" }]
+dependencies = [
+    "numpy",
+    "pandas>=2.0",
+    "pyarrow",
+    "xgboost>=2.0",
+    "holidays",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+api = ["fastapi", "uvicorn[standard]"]
+app = ["streamlit", "plotly"]
+dev = ["pytest", "httpx", "mlflow"]
+
+[project.scripts]
+dk1-train = "dk1forecast.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
