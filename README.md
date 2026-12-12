@@ -4,6 +4,9 @@
 [![Paper](https://img.shields.io/badge/DOI-10.3390%2Fsu182312433-blue)](https://doi.org/10.3390/su182312433)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Live dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dk1-load-forecast.streamlit.app/)
+
+**▶ Live dashboard: [dk1-load-forecast.streamlit.app](https://dk1-load-forecast.streamlit.app/)**
 
 This project turns the forecasting models of a peer-reviewed article into a **tested, versioned, containerised and deployable forecasting service**.
 It predicts the hourly electricity consumption of Western Denmark (DK1) for every hour of the next day, using only information that is actually available when the forecast is issued.
